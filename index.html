@@ -280,35 +280,22 @@
               }
             });
 
-            // Education Section (More sensitive triggers to ensure they never stay blank)
-            gsap.from('.education-card', {
-              scrollTrigger: {
-                trigger: '.education-section',
-                start: 'top bottom+=120',
-              },
-              y: 40,
-              opacity: 0,
-              duration: 0.8,
-              stagger: 0.15,
-              ease: 'power3.out'
-            });
-
-            // Contact stagger
-            gsap.from('.contact-item', {
-              scrollTrigger: {
-                trigger: '.contact-section',
-                start: 'top bottom+=100',
-              },
-              y: 30,
-              opacity: 0,
-              duration: 0.6,
-              stagger: 0.1,
-              ease: 'power3.out'
-            });
+            // Education and Contact sections are displayed static by default to ensure they never remain blank on load.
 
           }, heroRef);
 
-          return () => ctx.revert();
+          // Dynamic ScrollTrigger refresh to prevent bugs with Babel asynchronous rendering
+          const refreshTimers = [
+            setTimeout(() => ScrollTrigger.refresh(), 500),
+            setTimeout(() => ScrollTrigger.refresh(), 1200),
+            setTimeout(() => ScrollTrigger.refresh(), 2500),
+            setTimeout(() => ScrollTrigger.refresh(), 4000)
+          ];
+
+          return () => {
+            ctx.revert();
+            refreshTimers.forEach(timer => clearTimeout(timer));
+          };
         }, []);
 
         const handleInputChange = (e) => {

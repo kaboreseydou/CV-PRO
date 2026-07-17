@@ -165,31 +165,7 @@ export default function App() {
         }
       });
 
-      // Education Section
-      gsap.from('.education-card', {
-        scrollTrigger: {
-          trigger: '.education-section',
-          start: 'top bottom+=120',
-        },
-        y: 40,
-        opacity: 0,
-        duration: 0.8,
-        stagger: 0.15,
-        ease: 'power3.out'
-      });
-
-      // Contact stagger
-      gsap.from('.contact-item', {
-        scrollTrigger: {
-          trigger: '.contact-section',
-          start: 'top bottom+=100',
-        },
-        y: 30,
-        opacity: 0,
-        duration: 0.6,
-        stagger: 0.1,
-        ease: 'power3.out'
-      });
+      // Education and Contact sections are static by default to prevent them from remaining blank.
 
     }, heroRef);
 
