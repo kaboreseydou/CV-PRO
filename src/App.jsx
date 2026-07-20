@@ -202,7 +202,7 @@ export default function App() {
       `Message :\n${formData.message}`
     );
     
-    const mailtoUrl = `mailto:seydou.kabore@example.com?subject=${mailtoSubject}&body=${mailtoBody}`;
+    const mailtoUrl = `mailto:kaboreseydou144@gmail.com?subject=${mailtoSubject}&body=${mailtoBody}`;
     
     // Open email client
     window.location.href = mailtoUrl;
@@ -643,14 +643,14 @@ export default function App() {
             
             {/* Email link */}
             <a 
-              href="mailto:seydou.kabore@example.com" 
+              href="mailto:kaboreseydou144@gmail.com" 
               className="contact-item bg-white/10 hover:bg-white/20 p-4 md:p-5 rounded-[2rem] border border-white/10 hover:scale-[1.03] transition-all duration-300 flex flex-col items-center gap-2"
             >
               <div className="p-2 bg-white/10 rounded-full">
                 <Mail size={18} />
               </div>
               <span className="font-mono text-[10px] md:text-xs text-white/70">[ Email direct ]</span>
-              <span className="font-semibold text-xs md:text-sm break-all">seydou.kabore@example.com</span>
+              <span className="font-semibold text-xs md:text-sm break-all">kaboreseydou144@gmail.com</span>
             </a>
 
             {/* LinkedIn link */}
